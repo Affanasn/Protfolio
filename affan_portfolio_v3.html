@@ -1,0 +1,323 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--purple:#7c3aed;--teal:#10b981;--dim:rgba(255,255,255,0.06);--muted:rgba(232,232,245,0.45)}
+body,html{background:#080810;color:#e8e8f5;font-family:'Inter',sans-serif;overflow-x:hidden}
+canvas#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1}
+nav{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 2.5rem;background:rgba(8,8,16,0.8);backdrop-filter:blur(16px);border-bottom:0.5px solid var(--dim);position:sticky;top:0;z-index:99}
+.logo{font-family:'Fira Code',monospace;font-size:14px;color:#a78bfa;letter-spacing:.06em}
+.logo span{color:rgba(232,232,245,0.25)}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{font-size:13px;color:var(--muted);text-decoration:none;letter-spacing:.02em;transition:color .2s}
+.nav-links a:hover{color:#e8e8f5}
+.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;padding:5rem 2.5rem 3rem;max-width:860px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;font-family:'Fira Code',monospace;font-size:11px;color:#6ee7b7;background:rgba(110,231,183,0.07);border:0.5px solid rgba(110,231,183,0.18);border-radius:20px;padding:5px 14px;margin-bottom:1.8rem;width:fit-content}
+.dot{width:6px;height:6px;border-radius:50%;background:#6ee7b7;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+.hero h1{font-size:clamp(2.6rem,6vw,4.2rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:.6rem}
+.grad{background:linear-gradient(130deg,#a78bfa 0%,#6ee7b7 60%,#a78bfa 100%);background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 4s linear infinite}
+@keyframes shimmer{0%{background-position:0%}100%{background-position:200%}}
+.sub{font-size:15px;color:var(--muted);margin-bottom:1.4rem;letter-spacing:.02em}
+.sub span{color:rgba(232,232,245,0.65)}
+.bio{font-size:15px;line-height:1.85;color:rgba(232,232,245,0.6);max-width:580px;margin-bottom:2rem}
+.bio b{color:#e8e8f5;font-weight:500}
+.hero-meta{display:flex;flex-wrap:wrap;gap:.9rem;margin-bottom:2.2rem}
+.meta{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.meta i{font-size:14px;color:#a78bfa}
+.btns{display:flex;flex-wrap:wrap;gap:.9rem}
+.btn-p{display:inline-flex;align-items:center;gap:8px;padding:11px 24px;background:linear-gradient(135deg,#7c3aed,#10b981);border:none;border-radius:9px;color:#fff;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;transition:opacity .2s,transform .15s;font-family:'Inter',sans-serif}
+.btn-p:hover{opacity:.85;transform:translateY(-2px)}
+.btn-o{display:inline-flex;align-items:center;gap:8px;padding:11px 24px;background:transparent;border:0.5px solid rgba(232,232,245,0.18);border-radius:9px;color:rgba(232,232,245,.75);font-size:14px;font-weight:500;cursor:pointer;text-decoration:none;transition:all .2s;font-family:'Inter',sans-serif}
+.btn-o:hover{border-color:rgba(232,232,245,.4);color:#e8e8f5;transform:translateY(-2px)}
+.section{padding:4rem 2.5rem;max-width:860px;margin:0 auto}
+.sec-tag{font-family:'Fira Code',monospace;font-size:11px;color:rgba(232,232,245,.3);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.4rem}
+.sec-title{font-size:clamp(1.5rem,3vw,2rem);font-weight:700;letter-spacing:-.02em;margin-bottom:2rem}
+.hr{height:.5px;background:var(--dim);max-width:860px;margin:0 auto}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem;margin-bottom:2.5rem}
+.stat-card{background:rgba(255,255,255,.03);border:0.5px solid var(--dim);border-radius:12px;padding:1.2rem;text-align:center;transition:border-color .2s,transform .2s}
+.stat-card:hover{border-color:rgba(167,139,250,.3);transform:translateY(-3px)}
+.stat-num{font-size:2rem;font-weight:800;letter-spacing:-.03em;margin-bottom:.3rem}
+.stat-label{font-size:12px;color:var(--muted);font-family:'Fira Code',monospace}
+.num-purple{color:#a78bfa}.num-teal{color:#6ee7b7}.num-amber{color:#fbbf24}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.1rem}
+.proj-card{background:rgba(255,255,255,.025);border:0.5px solid var(--dim);border-radius:14px;padding:1.4rem;transition:all .25s;cursor:pointer;position:relative;overflow:hidden;text-decoration:none;display:block}
+.proj-card::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .3s}
+.proj-card.js::before{background:linear-gradient(135deg,rgba(251,191,36,.06),rgba(124,58,237,.04))}
+.proj-card.html::before{background:linear-gradient(135deg,rgba(239,68,68,.06),rgba(251,146,60,.04))}
+.proj-card:hover{transform:translateY(-4px)}
+.proj-card.js:hover{border-color:rgba(251,191,36,.35)}
+.proj-card.html:hover{border-color:rgba(239,68,68,.35)}
+.proj-card:hover::before{opacity:1}
+.proj-lang{display:inline-flex;align-items:center;gap:6px;font-size:12px;margin-bottom:.9rem;font-family:'Fira Code',monospace}
+.lang-dot{width:10px;height:10px;border-radius:50%}
+.dot-js{background:#f1e05a}
+.dot-html{background:#e34c26}
+.proj-name{font-size:16px;font-weight:700;margin-bottom:.5rem;letter-spacing:-.01em}
+.proj-name.js-col{color:#fbbf24}
+.proj-name.html-col{color:#fb923c}
+.proj-desc{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:1rem}
+.proj-tags{display:flex;flex-wrap:wrap;gap:5px}
+.ptag{font-size:11px;padding:3px 9px;border-radius:20px;background:rgba(255,255,255,.05);border:.5px solid rgba(255,255,255,.1);color:rgba(232,232,245,.6);font-family:'Fira Code',monospace}
+.pub-badge{position:absolute;top:1.2rem;right:1.2rem;font-size:11px;padding:3px 10px;border-radius:20px;border:.5px solid rgba(255,255,255,.15);color:rgba(232,232,245,.45);font-family:'Fira Code',monospace}
+.proj-arrow{font-size:14px;color:rgba(232,232,245,.18);transition:color .2s,transform .2s;margin-left:auto;display:inline-block}
+.proj-card:hover .proj-arrow{transform:translate(2px,-2px)}
+.proj-card.js:hover .proj-arrow{color:#fbbf24}
+.proj-card.html:hover .proj-arrow{color:#fb923c}
+.proj-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:.5rem}
+.skills-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem}
+.skill-group h3{font-size:12px;font-family:'Fira Code',monospace;color:#a78bfa;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem}
+.skill-bar-row{margin-bottom:.9rem}
+.skill-name{display:flex;justify-content:space-between;font-size:13px;margin-bottom:.4rem}
+.skill-name span:last-child{color:var(--muted);font-family:'Fira Code',monospace;font-size:11px}
+.bar-track{height:4px;background:rgba(255,255,255,.07);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.bar-purple{background:linear-gradient(90deg,#7c3aed,#a78bfa)}
+.bar-teal{background:linear-gradient(90deg,#059669,#6ee7b7)}
+.bar-amber{background:linear-gradient(90deg,#b45309,#fbbf24)}
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:.5px;background:var(--dim)}
+.tl-item{position:relative;padding-bottom:2rem}
+.tl-dot{position:absolute;left:-2.35rem;top:4px;width:10px;height:10px;border-radius:50%;border:1.5px solid #7c3aed;background:#080810;transition:background .3s}
+.tl-item:hover .tl-dot{background:#7c3aed}
+.tl-date{font-family:'Fira Code',monospace;font-size:11px;color:var(--muted);margin-bottom:.3rem}
+.tl-title{font-size:14px;font-weight:600;color:#e8e8f5;margin-bottom:.2rem}
+.tl-sub{font-size:13px;color:var(--muted);line-height:1.6}
+.tagline-wrap{margin-top:2.5rem;padding:1.8rem 2rem;background:rgba(255,255,255,.02);border:.5px solid var(--dim);border-left:2px solid #7c3aed;border-radius:0 14px 14px 0}
+.tagline-text{font-size:18px;font-weight:500;color:rgba(232,232,245,.88);font-style:italic;line-height:1.6;margin-bottom:.5rem}
+.tagline-by{font-family:'Fira Code',monospace;font-size:11px;color:rgba(232,232,245,.25)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.contact-card{background:rgba(255,255,255,.025);border:.5px solid var(--dim);border-radius:14px;padding:1.4rem;display:flex;align-items:center;gap:1rem;transition:all .2s;cursor:pointer;text-decoration:none}
+.contact-card:hover{border-color:rgba(167,139,250,.3);transform:translateY(-2px);background:rgba(124,58,237,.05)}
+.contact-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.ci-purple{background:rgba(124,58,237,.15);color:#a78bfa}
+.ci-teal{background:rgba(16,185,129,.12);color:#6ee7b7}
+.contact-label{font-size:12px;color:var(--muted);margin-bottom:.2rem;font-family:'Fira Code',monospace}
+.contact-val{font-size:14px;color:#e8e8f5;font-weight:500}
+.scroll-arrow{width:1px;height:44px;background:linear-gradient(to bottom,rgba(167,139,250,.7),transparent);animation:sa 1.6s ease-in-out infinite;margin-top:2.5rem}
+@keyframes sa{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+footer{text-align:center;padding:2rem;border-top:.5px solid var(--dim);font-family:'Fira Code',monospace;font-size:12px;color:rgba(232,232,245,.2)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+</style>
+
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden">Mohammad Affan — Full-Stack Developer portfolio</h2>
+<canvas id="stars"></canvas>
+
+<div class="wrap">
+  <nav>
+    <div class="logo">MA<span>.dev</span></div>
+    <div class="nav-links">
+      <a href="#about">about</a>
+      <a href="#projects">projects</a>
+      <a href="#skills">skills</a>
+      <a href="#contact">contact</a>
+    </div>
+  </nav>
+
+  <div class="hero" id="about">
+    <div class="hero-badge"><div class="dot"></div>open to opportunities</div>
+    <h1>Hi, I'm<br><span class="grad">Mohammad Affan</span></h1>
+    <p class="sub"><span>Full-Stack Developer</span> &nbsp;·&nbsp; <span>Competitive Programmer</span> &nbsp;·&nbsp; <span>MERN Enthusiast</span></p>
+    <p class="bio">CS student at <b>United University</b>, Prayagraj. I build <b>modern web apps</b> with the MERN stack, crush Data Structures problems, and love a good hackathon. Always shipping. Always learning.</p>
+    <div class="hero-meta">
+      <div class="meta"><i class="ti ti-map-pin" aria-hidden="true"></i> Prayagraj, India</div>
+      <div class="meta"><i class="ti ti-school" aria-hidden="true"></i> United University</div>
+      <div class="meta"><i class="ti ti-tournament" aria-hidden="true"></i> Competitive Programmer</div>
+    </div>
+    <div class="btns">
+      <a href="https://github.com/AffanASN" class="btn-p" target="_blank"><i class="ti ti-brand-github" aria-hidden="true"></i> View GitHub</a>
+      <button class="btn-o" onclick="sendPrompt('Generate a resume summary for Mohammad Affan, a MERN stack developer and competitive programmer')"><i class="ti ti-file-cv" aria-hidden="true"></i> Get Resume Help ↗</button>
+    </div>
+    <div class="scroll-arrow"></div>
+  </div>
+
+  <div class="hr"></div>
+
+  <div class="section reveal" id="stats-sec">
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-num num-purple" id="c-lang">0</div><div class="stat-label">languages</div></div>
+      <div class="stat-card"><div class="stat-num num-teal" id="c-tech">0</div><div class="stat-label">technologies</div></div>
+      <div class="stat-card"><div class="stat-num num-amber" id="c-proj">0</div><div class="stat-label">projects built</div></div>
+      <div class="stat-card"><div class="stat-num num-purple" id="c-yr">0</div><div class="stat-label">years coding</div></div>
+    </div>
+  </div>
+
+  <div class="hr"></div>
+
+  <div class="section reveal" id="projects">
+    <div class="sec-tag">// featured work</div>
+    <div class="sec-title">Projects</div>
+    <div class="projects-grid">
+
+      <a href="https://github.com/AffanASN/kraving" class="proj-card js" target="_blank">
+        <span class="pub-badge">Public</span>
+        <div class="proj-lang"><span class="lang-dot dot-js"></span><span style="color:rgba(232,232,245,.5)">JavaScript</span></div>
+        <div class="proj-header">
+          <div class="proj-name js-col">kraving</div>
+          <i class="ti ti-arrow-up-right proj-arrow" aria-hidden="true"></i>
+        </div>
+        <div class="proj-desc">A food craving web app built with JavaScript — helping users discover and explore dishes they're in the mood for.</div>
+        <div class="proj-tags"><span class="ptag">JavaScript</span><span class="ptag">HTML</span><span class="ptag">CSS</span></div>
+      </a>
+
+      <a href="https://github.com/AffanASN/campus-pulse" class="proj-card js" target="_blank">
+        <span class="pub-badge">Public</span>
+        <div class="proj-lang"><span class="lang-dot dot-js"></span><span style="color:rgba(232,232,245,.5)">JavaScript</span></div>
+        <div class="proj-header">
+          <div class="proj-name js-col">campus-pulse</div>
+          <i class="ti ti-arrow-up-right proj-arrow" aria-hidden="true"></i>
+        </div>
+        <div class="proj-desc">A campus activity hub keeping students updated on events, clubs, and notices — the pulse of university life.</div>
+        <div class="proj-tags"><span class="ptag">JavaScript</span><span class="ptag">HTML</span><span class="ptag">CSS</span></div>
+      </a>
+
+      <a href="https://github.com/AffanASN/Simon-Game" class="proj-card js" target="_blank">
+        <span class="pub-badge">Public</span>
+        <div class="proj-lang"><span class="lang-dot dot-js"></span><span style="color:rgba(232,232,245,.5)">JavaScript</span></div>
+        <div class="proj-header">
+          <div class="proj-name js-col">Simon-Game</div>
+          <i class="ti ti-arrow-up-right proj-arrow" aria-hidden="true"></i>
+        </div>
+        <div class="proj-desc">Classic Simon memory game recreated in JavaScript — color sequences, increasing difficulty, and sound feedback.</div>
+        <div class="proj-tags"><span class="ptag">JavaScript</span><span class="ptag">DOM</span><span class="ptag">CSS</span></div>
+      </a>
+
+      <a href="https://github.com/AffanASN/Blue-pulse" class="proj-card html" target="_blank">
+        <span class="pub-badge">Public</span>
+        <div class="proj-lang"><span class="lang-dot dot-html"></span><span style="color:rgba(232,232,245,.5)">HTML</span></div>
+        <div class="proj-header">
+          <div class="proj-name html-col">Blue-pulse</div>
+          <i class="ti ti-arrow-up-right proj-arrow" aria-hidden="true"></i>
+        </div>
+        <div class="proj-desc">A sleek HTML/CSS landing page with bold blue aesthetics — clean layout, smooth design, and modern UI patterns.</div>
+        <div class="proj-tags"><span class="ptag">HTML</span><span class="ptag">CSS</span><span class="ptag">UI Design</span></div>
+      </a>
+
+    </div>
+  </div>
+
+  <div class="hr"></div>
+
+  <div class="section reveal" id="skills">
+    <div class="sec-tag">// technical skills</div>
+    <div class="sec-title">What I bring</div>
+    <div class="skills-wrap">
+      <div class="skill-group">
+        <h3>Languages</h3>
+        <div class="skill-bar-row"><div class="skill-name"><span>C++</span><span>90%</span></div><div class="bar-track"><div class="bar-fill bar-purple" data-w=".90"></div></div></div>
+        <div class="skill-bar-row"><div class="skill-name"><span>JavaScript</span><span>85%</span></div><div class="bar-track"><div class="bar-fill bar-amber" data-w=".85"></div></div></div>
+        <div class="skill-bar-row"><div class="skill-name"><span>Python</span><span>80%</span></div><div class="bar-track"><div class="bar-fill bar-teal" data-w=".80"></div></div></div>
+        <div class="skill-bar-row"><div class="skill-name"><span>Java</span><span>70%</span></div><div class="bar-track"><div class="bar-fill bar-purple" data-w=".70"></div></div></div>
+        <div class="skill-bar-row"><div class="skill-name"><span>PHP</span><span>65%</span></div><div class="bar-track"><div class="bar-fill bar-teal" data-w=".65"></div></div></div>
+      </div>
+      <div class="skill-group">
+        <h3>Frontend & Backend</h3>
+        <div class="skill-bar-row"><div class="skill-name"><span>React</span><span>85%</span></div><div class="bar-track"><div class="bar-fill bar-teal" data-w=".85"></div></div></div>
+        <div class="skill-bar-row"><div class="skill-name"><span>Node.js</span><span>80%</span></div><div class="bar-track"><div class="bar-fill bar-purple" data-w=".80"></div></div></div>
+        <div class="skill-bar-row"><div class="skill-name"><span>Django</span><span>72%</span></div><div class="bar-track"><div class="bar-fill bar-teal" data-w=".72"></div></div></div>
+        <div class="skill-bar-row"><div class="skill-name"><span>MongoDB</span><span>78%</span></div><div class="bar-track"><div class="bar-fill bar-amber" data-w=".78"></div></div></div>
+        <div class="skill-bar-row"><div class="skill-name"><span>REST APIs</span><span>88%</span></div><div class="bar-track"><div class="bar-fill bar-purple" data-w=".88"></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hr"></div>
+
+  <div class="section reveal">
+    <div class="sec-tag">// journey</div>
+    <div class="sec-title">Timeline</div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">2023 — present</div>
+        <div class="tl-title">B.Tech in Computer Science</div>
+        <div class="tl-sub">United University, Prayagraj — studying algorithms, systems, and modern web development</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">2024</div>
+        <div class="tl-title">Started competitive programming</div>
+        <div class="tl-sub">Active on Codeforces & LeetCode — sharpening problem-solving with C++ and Java</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">2025</div>
+        <div class="tl-title">Shipped real public projects on GitHub</div>
+        <div class="tl-sub">Built kraving, campus-pulse, Simon-Game and Blue-pulse — all live and open source</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">2026 — now</div>
+        <div class="tl-title">Exploring MERN stack & Django</div>
+        <div class="tl-sub">Expanding into full-stack apps, REST APIs, and open-source contributions</div>
+      </div>
+    </div>
+    <div class="tagline-wrap">
+      <div class="tagline-text">"Building innovative web applications and solving complex problems through code."</div>
+      <div class="tagline-by">— Mohammad Affan</div>
+    </div>
+  </div>
+
+  <div class="hr"></div>
+
+  <div class="section reveal" id="contact">
+    <div class="sec-tag">// get in touch</div>
+    <div class="sec-title">Let's connect</div>
+    <div class="contact-grid">
+      <a href="https://github.com/AffanASN" class="contact-card" target="_blank">
+        <div class="contact-icon ci-purple"><i class="ti ti-brand-github" aria-hidden="true"></i></div>
+        <div><div class="contact-label">github</div><div class="contact-val">AffanASN</div></div>
+      </a>
+      <div class="contact-card" onclick="sendPrompt('Write a cold email for Mohammad Affan to reach out to companies for internships as a MERN stack developer')">
+        <div class="contact-icon ci-teal"><i class="ti ti-mail" aria-hidden="true"></i></div>
+        <div><div class="contact-label">email</div><div class="contact-val">Draft intro email ↗</div></div>
+      </div>
+      <div class="contact-card" onclick="sendPrompt('Help Mohammad Affan write a killer LinkedIn summary as a full-stack developer and competitive programmer')">
+        <div class="contact-icon ci-purple"><i class="ti ti-brand-linkedin" aria-hidden="true"></i></div>
+        <div><div class="contact-label">linkedin</div><div class="contact-val">Write LinkedIn bio ↗</div></div>
+      </div>
+      <div class="contact-card" onclick="sendPrompt('What are the best open source projects a MERN stack developer should contribute to?')">
+        <div class="contact-icon ci-teal"><i class="ti ti-git-pull-request" aria-hidden="true"></i></div>
+        <div><div class="contact-label">open source</div><div class="contact-val">Find projects to join ↗</div></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>built with passion by Mohammad Affan &nbsp;·&nbsp; 2026</footer>
+</div>
+
+<script>
+const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');
+let stars=[],W,H;
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight}
+function initStars(){stars=[];for(let i=0;i<160;i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.2+.3,o:Math.random(),s:Math.random()*.4+.1,vy:Math.random()*.15+.03})}
+function drawStars(){ctx.clearRect(0,0,W,H);stars.forEach(s=>{s.o+=s.s*.02;if(s.o>1||s.o<0)s.s*=-1;s.y+=s.vy;if(s.y>H){s.y=0;s.x=Math.random()*W}ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(167,139,250,${s.o*.5})`;ctx.fill()});requestAnimationFrame(drawStars)}
+resize();initStars();drawStars();
+window.addEventListener('resize',()=>{resize();initStars()});
+
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      e.target.querySelectorAll('.bar-fill').forEach(b=>{b.style.transform=`scaleX(${b.dataset.w})`});
+      if(e.target.id==='stats-sec')animCounters();
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+function animCount(el,target,dur){
+  let start=null;
+  function step(ts){if(!start)start=ts;const p=Math.min((ts-start)/dur,1),ease=1-Math.pow(1-p,3);el.textContent=Math.round(ease*target)+(target>=10?'+':'');if(p<1)requestAnimationFrame(step)}
+  requestAnimationFrame(step);
+}
+function animCounters(){
+  animCount(document.getElementById('c-lang'),5,1200);
+  animCount(document.getElementById('c-tech'),8,1400);
+  animCount(document.getElementById('c-proj'),4,1000);
+  animCount(document.getElementById('c-yr'),3,1000);
+}
+</script>
